@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พอร์ตการลงทุน</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>พอร์ตการลงทุน</h1>
+        </header>
+        <section>
+            <h2>สัดส่วนการถือหุ้น</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>หุ้น</th>
+                        <th>สัดส่วน (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>NVDA</td><td>20</td></tr>
+                    <tr><td>MSFT</td><td>20</td></tr>
+                    <tr><td>META</td><td>20</td></tr>
+                    <tr><td>NFLX</td><td>20</td></tr>
+                    <tr><td>TSLA</td><td>20</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2>Pie Chart สัดส่วนการถือหุ้น</h2>
+            <canvas id="pieChart" width="400" height="400"></canvas>
+        </section>
+    </div>
+    <script>
+        const ctx = document.getElementById('pieChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['NVDA', 'MSFT', 'META', 'NFLX', 'TSLA'],
+                datasets: [{
+                    data: [20, 20, 20, 20, 20],
+                    backgroundColor: [
+                        '#4bc0c0', '#36a2eb', '#9966ff', '#ff6384', '#ffcd56'
+                    ]
+                }]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
